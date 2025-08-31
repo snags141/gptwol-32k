@@ -2,7 +2,7 @@
     <img src="app/templates/images/gptwol.png" width="150" />
 </div>
 
-# GPTWOL a simple Wake/Sleep On Lan docker GUI
+# GPTWOL a simple Wake/Sleep On Lan docker GUI - Forked for 32k page size support, e.g. QNAP NAS, etc.
 
 ---
 [![Docker Pulls](https://img.shields.io/docker/pulls/misterbabou/gptwol.svg?logo=docker)](https://hub.docker.com/r/misterbabou/gptwol)
@@ -12,6 +12,8 @@
 ---
 
 GPTWOL is a simple and lightweight Wake/Sleep on Lan gui made with python to wake up and shutdown your computers on your LAN.
+> [!WARNING]
+> This fork reverts the base image back to debian 11, which is EOL on 31 Aug 2026. Doing so re-adds support on 32k page file systems. Specifically for my use case, a QNAP TS-x31XeU NAS. More info on container issues on QNAP [here](https://www.qnap.com/en/how-to/faq/article/why-do-the-installed-third-party-containers-not-run-successfully-on-specific-32-bit-arm-devices)
 
 ## Screenshot 
 
@@ -67,7 +69,7 @@ Create `docker-compose.yml` file:
 services:
   gptwol:
     container_name: gptwol
-    image: misterbabou/gptwol:latest
+    image: snags141/gptwol-32k:armv7-32k
     network_mode: host
     restart: unless-stopped
     environment:
@@ -109,7 +111,7 @@ docker run -d \
   -e TZ=Europe/Paris \
   -v ./appdata/db:/app/db \
   -v ./appdata/cron:/etc/cron.d \
-  misterbabou/gptwol:latest
+  snags141/gptwol-32k:armv7-32k
 ```
 
 ## Configure Sleep on Lan
