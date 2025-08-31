@@ -50,5 +50,5 @@ jobs:
           builder: ${{ steps.buildx.outputs.name }}
           push: true
           tags: |
-            ${{ secrets.DOCKER_USERNAME }}/gptwol:${{ env.VERSION }}-armv7-32k
-            ${{ secrets.DOCKER_USERNAME }}/gptwol:armv7-32k
+            ${{ secrets.DOCKER_USERNAME }}/gptwol-32k:${{ env.VERSION }}-armv7-32k
+            ${{ secrets.DOCKER_USERNAME }}/gptwol-32k:armv7-32k
